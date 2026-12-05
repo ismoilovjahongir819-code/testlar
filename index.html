@@ -319,6 +319,15 @@ header{padding-top:calc(14px + var(--tg-safe-area-inset-top,0px) + var(--tg-cont
 .tug{padding-top:calc(10px + var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px))}
 .tug.stack{padding-top:calc(6px + var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px))}
 main{padding-bottom:calc(70px + var(--tg-safe-area-inset-bottom,0px))}
+/* ---- Qo'llanma ---- */
+.hs{background:var(--card);border-radius:14px;margin-bottom:10px;box-shadow:0 2px 8px var(--sh);color:var(--text);overflow:hidden}
+.hs summary{cursor:pointer;padding:13px 16px;font-weight:800;color:var(--ink);font-size:1rem;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.hs summary::-webkit-details-marker{display:none}.hs summary:after{content:"＋";color:var(--or);font-weight:900}.hs[open] summary:after{content:"－"}
+.hs[open] summary{border-bottom:1px solid var(--line)}
+.hb{padding:12px 16px 14px;font-size:.92rem;line-height:1.55}.hb p{margin:6px 0}.hb ol,.hb ul{padding-left:20px;margin:6px 0}.hb li{margin:4px 0}
+.hb a{color:var(--nv2)}html[data-theme=dark] .hb a{color:#93c5fd}
+.ht{width:100%;border-collapse:collapse;margin:6px 0;font-size:.88rem}.ht th{background:var(--soft2);color:var(--ink);text-align:left}
+.ht td,.ht th{border:1px solid var(--line);padding:7px 9px;vertical-align:top}
 </style>
 </head>
 <body>
@@ -415,6 +424,7 @@ function lockScreen(){
  <label>Kirish kodi</label><input id="ac" class="code" placeholder="XXXX-XXXX-XXXX" maxlength="16" onkeydown="if(event.key==='Enter')act()">
  <div class="err" id="ae"></div>
  <button class="btn or" style="width:100%" onclick="act()">Kirish</button>
+ <div style="text-align:center;margin-top:12px"><button class="btn gh" onclick="help_()">📖 Qo‘llanma: qanday kiriladi?</button></div>
  <div class="small">${TGU?"Kod doimiy va Telegram akkauntingizga bog‘langan: barcha qurilmalaringizdagi Telegramda ishlaydi,<br>boshqa akkauntda esa ochmaydi.":"Kod doimiy va faqat shu qurilmada, shu brauzerda ishlaydi.<br>Boshqa telefon yoki brauzerda kod ochmaydi."}</div></div>`;}
 function cpTxt(s){const ok=()=>toast("📋","Nusxa olindi",s);try{navigator.clipboard.writeText(s).then(ok,()=>prompt("Nusxa oling:",s));}catch(e){prompt("Nusxa oling:",s);}}
 function act(){const n=$("#an").value.trim(),c=$("#ac").value.trim(),e=$("#ae");
@@ -501,7 +511,7 @@ const ACH=[
 ["fix","🛠️","Xatolar ustida","«Faqat xatolar» rejimini yakunlang",()=>HS.fix>=1],
 ["hundred","📚","Yuz savol","Jami 100 ta savolga javob bering",()=>HS.ans>=100],
 ["thousand","🧠","Ming savol","Jami 1000 ta savolga javob bering",()=>HS.ans>=1000],
-["duel","🪢","Arqon tortuvchi","«Arqon tortish» o‘yinini o‘ynang",()=>(HS.tug||0)>=1],
+["duel","🤼","Arqon tortuvchi","«Arqon tortish» o‘yinini o‘ynang",()=>(HS.tug||0)>=1],
 ["mil","💰","Millioner yo‘lida","Millionerda 32 000 balldan oshing",()=>((HS.g||{}).mil||0)>=32000],
 ["millioner","💎","Millioner","Millionerda 1 000 000 ball yuting",()=>!!(HS.g||{}).milWin],
 ["flash","⚡","Chaqmoq","Tezkor raundda 15 ta to‘g‘ri javob",()=>((HS.g||{}).fast||0)>=15],
@@ -521,7 +531,7 @@ function home(){
  const na=Object.keys(HS.ach).length;
  app.innerHTML=`<div class="intro"><b>Testni qanday ishlash kerak?</b> Sinfni, so‘ng mavzuni tanlang. Har bir test uchun <b>savollar soniga teng daqiqa</b> vaqt beriladi. <b>Mashq</b> rejimida noto‘g‘ri javobning izohi darhol ko‘rsatiladi, <b>imtihon</b> rejimida esa test oxirida.
  <div class="user"><span>👤 ${esc(USER)}</span><span style="font-size:.75rem;font-weight:600">${ID_LBL}: ${ID_SHOW}</span></div>
- <div class="hbtns"><button class="btn" onclick="history_()">📊 Natijalarim</button><button class="btn or" onclick="achv()">🏆 Yutuqlarim (${na}/${ACH.length})</button></div></div>
+ <div class="hbtns"><button class="btn" onclick="history_()">📊 Natijalarim</button><button class="btn or" onclick="achv()">🏆 Yutuqlarim (${na}/${ACH.length})</button><button class="btn gh" onclick="help_()">📖 Qo‘llanma</button></div></div>
  ${gamesBlock()}
  <h2>Sinfni tanlang</h2><div class="grades">${DATA.map((g,i)=>{const d=gradeDone(g),tt=gradeTotal(g);return `<button class="gc" style="${gst(g)}" onclick="grade(${i})"><div class="num">${g.g}<small>-sinf</small></div><div class="hint">${GM[g.g][2]}</div><div class="chips"><span>${tt} mavzu</span><span>${g.q.reduce((s,c)=>s+c.t.reduce((a,t)=>a+t.qs.length,0),0)} test</span></div><div class="pbar"><i style="width:${d/tt*100}%"></i></div><div class="ptx">${d}/${tt} mavzu ishlangan</div><span class="go">›</span></button>`;}).join("")}</div>`;
  scrollTo(0,0);}
@@ -661,11 +671,40 @@ function achv(){
  <div class="achg">${ACH.map(([id,ic,nm,ds])=>`<div class="ach ${HS.ach[id]?"":"off"}"><i>${ic}</i><b>${nm}</b><span>${ds}</span>${HS.ach[id]?`<span style="display:block;margin-top:4px;color:var(--ok);font-weight:700">✓ ${new Date(HS.ach[id]).toLocaleDateString("uz-UZ")}</span>`:""}</div>`).join("")}</div>`;
  scrollTo(0,0);}
 
+/* ---------- Qo'llanma ---------- */
+function help_(){
+ if(DATA&&!guard())return;stopT();ST={};
+ const T=(rows,h)=>`<table class="ht">${h?`<tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>`:""}${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
+ const S=(t,b,open)=>`<details class="hs"${open?" open":""}><summary>${t}</summary><div class="hb">${b}</div></details>`;
+ app.innerHTML=`<div class="crumb"><a onclick="${DATA?"home()":"lockScreen()"}">${DATA?"Bosh sahifa":"Kirish"}</a> › Qo‘llanma</div><h2>📖 Qo‘llanma: noldan progacha</h2>
+ <div class="intro" style="font-size:.92rem">Informatika testlari — 5–11-sinf uchun 4 155 ta izohli test, 6 ta o‘yin va sertifikatli ilova. Bo‘limni bosib oching.</div>
+ ${S("🔑 1. Kirish",`<ol><li>Telegramda <b>@InformatikaTestlarnew_bot</b> ni oching va «Testlar» tugmasini bosing.</li><li>Ekrandagi <b>Telegram ID</b> raqamingizni «Telegramda @teacher0411 ga yozish» tugmasi orqali yuboring.</li><li>Kelgan <b>kirish kodini</b> kiriting va «Kirish» ni bosing.</li></ol>
+  <p>Telegramda kod akkauntingizga bog‘lanadi: barcha qurilmalaringizda qayta so‘ralmaydi, natijalar ham ko‘chadi. Faylni brauzerda ochsangiz, <b>Qurilma ID</b> chiqadi va kod faqat shu brauzerda ishlaydi.</p>`,!DATA)}
+ ${S("🎓 2. Sinf va mavzu",`<p>Bosh sahifada sinfni tanlang. Mavzular 4 chorakka bo‘lingan, har mavzuda 15 ta test (15 daqiqa). Ishlangan mavzuga ✓ va eng yaxshi foiz qo‘yiladi. Har chorak oxirida 50 talik yakuniy test bor.</p>`)}
+ ${S("📝 3. Test ishlash",T([["📘 Mashq","Har javobdan keyin to‘g‘ri-noto‘g‘riligi va izoh darhol chiqadi","Mavzuni o‘rganishda"],["📝 Imtihon","Javobni o‘zgartirish mumkin, natija va izohlar oxirida","O‘zini sinashda, chorak testida"]],["Rejim","Qanday ishlaydi","Qachon"])+
+  `<ul><li><b>Aylana taymer</b>: 1 savol = 1 daqiqa, vaqt tugasa test o‘zi yakunlanadi.</li><li><b>Savollar xaritasi</b>: tepadagi raqamlar orqali istalgan savolga o‘tish.</li><li>Har urinishda variantlar aralashadi.</li></ul>`)}
+ ${S("🏆 4. Natija va sertifikat",T([["86–100%","5 (a’lo)"],["71–85%","4 (yaxshi)"],["56–70%","3 (qoniqarli)"],["0–55%","2 (qoniqarsiz)"]],["Foiz","Baho"])+
+  `<ul><li><b>Sertifikat</b>: ism, mavzu, ball va sana yozilgan rasm. Telegramda rasmni bosib turib saqlang.</li><li><b>Natija kodi</b>: natijaning haqiqiyligini tasdiqlaydi.</li><li><b>Faqat xatolarni ishlash</b>: xato qilingan savollarni qayta beradi.</li></ul>`)}
+ ${S("📊 5. Natijalar tarixi va yutuqlar",`<p>«Natijalarim»da barcha testlar, o‘rtacha foiz va sinflar bo‘yicha progress saqlanadi. «Yutuqlarim»da 19 ta nishon bor: Ilk qadam, Mukammal (100%), Sinf chempioni, Chorak a’lochisi, Millioner, Chaqmoq va boshqalar.</p>`)}
+ ${S("🎮 6. O‘yinlar",T([["🤼 Arqon tortish","2 kishi bir vaqtda: to‘g‘ri javob arqonni tortadi, xato 2 s muzlatadi"],["⚔️ Duel","2 kishi navbat bilan: 7 tadan savol, tezlik uchun bonus"],["💰 Millioner","15 bosqich, 50/50, zal yordami, almashtirish"],["⚡ Tezkor raund","60 s: to‘g‘ri +3 s, xato −5 s"],["✅ To‘g‘ri / noto‘g‘ri","20 ta karta: o‘ngga yoki chapga suring"],["🧩 Juftlash","Savolni javobi bilan ulang, 4 bosqich"]],["O‘yin","Qoidasi"]))}
+ ${S("⚙️ 7. Sozlamalar",`<p><b>A− / A+</b> matn o‘lchami, <b>🌙 / ☀️</b> tun va kun rejimi, <b>⚙️</b> rang mavzusi va ovoz, <b>⛶</b> to‘liq ekran. Tanlovlar eslab qolinadi.</p>`)}
+ ${S("🚀 8. Pro daraja (o‘quvchi uchun)",`<ol><li>Yangi mavzuni mashq rejimida ishlang va izohlarni o‘qing.</li><li>«Faqat xatolarni ishlash» bilan xatolar qolmaguncha takrorlang.</li><li>Ertasi kuni imtihon rejimida ishlang: 86% va undan yuqori — mavzu o‘zlashtirilgan.</li><li>Chorak oxirida yakuniy testni vaqtga qarab ishlang.</li><li>Har kuni 10–15 daqiqa: bitta mavzu yoki bitta o‘yin.</li></ol>`)}
+ ${S("👩‍🏫 9. O‘qituvchi uchun eslatma",`<ul>
+  <li><b>Darsda:</b> ilovani proyektorga chiqarib, ⛶ to‘liq ekran va A+ bilan matnni yiriklashtiring. «Arqon tortish» yoki «Duel»ni ikki o‘quvchi doska oldida o‘ynaydi, sinf kuzatadi; klaviaturada 1-o‘yinchi <b>1 2 3 4</b>, 2-o‘yinchi <b>7 8 9 0</b>.</li>
+  <li><b>Yangi mavzuni mustahkamlash:</b> dars oxirida 5–7 daqiqa mashq rejimida 15 ta test; xato savollar izohi bilan birga muhokama qilinadi.</li>
+  <li><b>Uy vazifasi:</b> mavzuni <b>imtihon rejimida</b> ishlab, natija sahifasidagi «Natijani yuborish» orqali natija va natija kodini Telegramda yuborishni so‘rang. Natija kodi natijaning haqiqiyligini tasdiqlaydi.</li>
+  <li><b>Nazorat:</b> chorak yakuniy testi (50 ta, 50 daqiqa) har o‘quvchiga aralash savollar beradi — nazorat ishi o‘rnida ishlatish mumkin.</li>
+  <li><b>Rag‘bat:</b> haftaning eng yaxshi natijasi yoki sertifikatini sinf chatida e’lon qiling; «Yutuqlarim» nishonlari o‘quvchilarni qaytib kelishga undaydi.</li>
+  <li><b>Kirish:</b> har o‘quvchi o‘z Telegram akkauntidan kiradi; bitta kod faqat o‘sha akkauntda ishlaydi.</li></ul>`)}
+ ${S("❓ 10. Tez-tez uchraydigan holatlar",T([["«Kod noto‘g‘ri…»","Kodni defislari bilan qayta tering, ekrandagi ID siz yuborgan ID ekanini tekshiring"],["«Testlar» tugmasi yo‘q","Bot chatidan chiqib qayta kiring yoki Telegramni yangilang"],["Yangi telefon (Telegram)","Kod so‘ralmaydi, natijalar ham o‘tadi"],["Boshqa brauzer / tozalangan brauzer","Yangi Qurilma ID chiqadi — uni @teacher0411 ga yuborib yangi kod oling"],["Sertifikat saqlanmayapti","Rasmni bosib turing yoki skrinshot oling"],["Test o‘rtasida yopildi","Tugallanmagan test saqlanmaydi, qayta boshlang"]],["Holat","Yechim"]))}
+ ${S("📞 11. Aloqa",`<p>Kirish kodi va to‘liq versiya: <a href="https://t.me/teacher0411" target="_blank" rel="noopener"><b>@teacher0411</b></a><br>Bot: <a href="https://t.me/InformatikaTestlarnew_bot" target="_blank" rel="noopener">@InformatikaTestlarnew_bot</a><br>Kanal: <a href="https://t.me/Maktabda_Informatika_2027" target="_blank" rel="noopener">t.me/Maktabda_Informatika_2027</a><br>Muallif: Ismoilov Jahongir, Yangi Namangan tumani 62-maktab</p>`)}`;
+ scrollTo(0,0);}
+
 /* ---------- O'yinlar: umumiy ---------- */
 let GS=null,GT=null;
 function stopGame(){clearInterval(GT);GT=null;GS=null;}
 const GAMES={
- tug:["🪢","Arqon tortish","2 kishi bir vaqtda: to‘g‘ri javob arqonni tortadi","#2563eb","#dc2626"],
+ tug:["🤼","Arqon tortish","2 kishi bir vaqtda: to‘g‘ri javob arqonni tortadi","#2563eb","#dc2626"],
  mil:["💰","Millioner","15 bosqich, 3 ta yordam: 50/50, zal, almashtirish","#1e3a8a","#7c3aed"],
  fast:["⚡","Tezkor raund","60 soniya: to‘g‘ri +3 s, xato −5 s","#f59e0b","#dc2626"],
  tf:["✅","To‘g‘ri yoki noto‘g‘ri","20 ta tasdiq: ✓ yoki ✗, kartani suring","#16a34a","#0d9488"],
@@ -840,7 +879,7 @@ let TG=null,TGT=null,TGC=LS.get("ji62_tug",{gi:0,ci:0,ti:-1,a:"1-o‘yinchi",b:"
 function tugMenu(){
  if(!guard())return;stopT();ST={};
  const c=TGC,g=DATA[c.gi]||DATA[0];
- app.innerHTML=`<div class="crumb"><a onclick="home()">Bosh sahifa</a> › Arqon tortish</div><h2>🪢 Arqon tortish — 2 kishilik o‘yin</h2>
+ app.innerHTML=`<div class="crumb"><a onclick="home()">Bosh sahifa</a> › Arqon tortish</div><h2>🤼 Arqon tortish — 2 kishilik o‘yin</h2>
  <div class="intro" style="font-size:.92rem"><b>Qoidasi:</b> ikkalangizga bir vaqtda alohida savol chiqadi. To‘g‘ri javob arqonni <b>o‘z tomoningizga bir qadam</b> tortadi. Xato qilsangiz, <b>2 soniya muzlaysiz</b> va to‘g‘ri javob ko‘rsatiladi. Arqonni o‘z chizig‘igacha tortgan yoki vaqt tugaganda arqon tomonida bo‘lgan o‘yinchi g‘olib.<br>📱 Telefonda qarama-qarshi o‘tiring, ekran ikkiga bo‘linadi. 💻 Kompyuterda: 1-o‘yinchi <b>1 2 3 4</b>, 2-o‘yinchi <b>7 8 9 0</b> tugmalari.</div>
  <div class="tset">
  <div class="two"><div><label>🔵 1-o‘yinchi</label><input id="tna" class="pn1" value="${esc(c.a)}" maxlength="20"></div><div><label>🔴 2-o‘yinchi</label><input id="tnb" class="pn2" value="${esc(c.b)}" maxlength="20"></div></div>
@@ -849,7 +888,7 @@ function tugMenu(){
  <label>Mavzu</label><select id="tt"></select>
  <div class="two"><div><label>Vaqt</label><select id="tm">${[60,90,120,180].map(s=>`<option value="${s}" ${s==c.time?"selected":""}>${s<120?s+" soniya":s/60+" daqiqa"}</option>`).join("")}</select></div>
  <div><label>G‘alaba uchun qadam</label><select id="ts">${[5,7,10].map(s=>`<option value="${s}" ${s==c.steps?"selected":""}>${s} ta to‘g‘ri javob</option>`).join("")}</select></div></div>
- <button class="btn or" style="width:100%;margin-top:16px;font-size:1.05rem" onclick="tugGo()">🪢 O‘yinni boshlash</button></div>`;
+ <button class="btn or" style="width:100%;margin-top:16px;font-size:1.05rem" onclick="tugGo()">🤼 O‘yinni boshlash</button></div>`;
  tugSel("init");scrollTo(0,0);}
 function tugSel(w){const gi=+$("#tg").value,g=DATA[gi];
  if(w!=="c"){$("#tc").innerHTML=`<option value="-1">Barcha choraklar</option>`+g.q.map((c,i)=>`<option value="${i}">${esc(c.name)}</option>`).join("");if(w==="init"&&TGC.gi==gi)$("#tc").value=TGC.ci;}
@@ -921,7 +960,7 @@ function boot(){const a=loadAct();if(a)return unlock(a);
  lockScreen();}
 boot();
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="https://t.me/"]');if(a&&TGW){e.preventDefault();try{TGW.openTelegramLink(a.href);}catch(_){location.href=a.href;}}});
-if(TGW&&TGW.BackButton&&tgv("6.1")){TGW.BackButton.onClick(()=>{if(TG&&!TG.over)tugQuit();else if(GS&&GS.k){if(confirm("O‘yindan chiqasizmi?")){stopGame();home();}}else home();});}
+if(TGW&&TGW.BackButton&&tgv("6.1")){TGW.BackButton.onClick(()=>{if(!DATA){lockScreen();return;}if(TG&&!TG.over)tugQuit();else if(GS&&GS.k){if(confirm("O‘yindan chiqasizmi?")){stopGame();home();}}else home();});}
 new MutationObserver(()=>{if(!TGW)return;try{const top=!!(app.querySelector(".grades")||app.querySelector(".lock"));if(TGW.BackButton&&tgv("6.1"))top?TGW.BackButton.hide():TGW.BackButton.show();
  const busy=(ST.q&&!ST.done)||(GS&&GS.k)||(TG&&!TG.over);if(tgv("6.2"))busy?TGW.enableClosingConfirmation():TGW.disableClosingConfirmation();}catch(e){}}).observe(app,{childList:true});
 function fsToggle(){try{if(TGW&&tgv("8.0")){TGW.isFullscreen?TGW.exitFullscreen():TGW.requestFullscreen();return;}
